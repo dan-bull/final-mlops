@@ -1,0 +1,27 @@
+replicaCount: 1
+
+image:
+  repository: aiops-project
+  pullPolicy: IfNotPresent 
+  tag: "v2"
+
+service:
+  type: ClusterIP
+  port: 80         
+  targetPort: 8000 
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/path: "/metrics"
+  prometheus.io/port: "8000"
+
+livenessProbe:
+  path: /health
+  port: 8000
+readinessProbe:
+  path: /health
+  port: 8000
+
+resources: {}
+autoscaling:
+  enabled: false

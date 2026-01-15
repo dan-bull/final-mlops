@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+joblib
+scikit-learn
+pandas
+numpy
+prometheus-fastapi-instrumentator
+python-multipart
